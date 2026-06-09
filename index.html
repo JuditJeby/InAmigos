@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InAmigos Foundation | Uniting Minds for A Change</title>
+    <style>
+        :root {
+            --primary: #1e7032; 
+            --secondary: #ff9100; 
+            --dark: #212121;
+            --light-bg: #f4f7f5;
+            --white: #ffffff;
+            --text-muted: #616161;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--white);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            background-color: var(--white);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo-area h1 {
+            font-size: 26px;
+            font-weight: 800;
+            color: var(--primary);
+            letter-spacing: -0.5px;
+        }
+
+        .logo-area span {
+            color: var(--secondary);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            font-size: 14px;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.65)), 
+                        url('https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=1200&q=80') no-repeat center center/cover;
+            height: 75vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--white);
+            padding: 0 20px;
+        }
+
+        .hero-content h2 {
+            font-size: 52px;
+            font-weight: 800;
+            margin-bottom: 15px;
+        }
+
+        .hero-content p {
+            font-size: 22px;
+            margin-bottom: 30px;
+            color: #e0e0e0;
+        }
+
+        .tagline-badge {
+            display: inline-block;
+            background-color: var(--secondary);
+            color: var(--white);
+            padding: 6px 16px;
+            font-weight: bold;
+            font-size: 14px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-header h2 {
+            font-size: 36px;
+            color: var(--primary);
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            font-size: 16px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        .bg-light {
+            background-color: var(--light-bg);
+        }
+
+        .intro-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .intro-text p {
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            font-size: 16px;
+        }
+
+        .intro-image img {
+            width: 100%;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+        }
+
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .project-entry {
+            background-color: var(--white);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-visual {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .project-details {
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .project-details h3 {
+            font-size: 22px;
+            margin-bottom: 10px;
+        }
+
+        .project-details p {
+            color: var(--text-muted);
+            font-size: 15px;
+            margin-bottom: 20px;
+            flex-grow: 1;
+        }
+
+        .impact-counters {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .counter-card {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border-top: 4px solid var(--primary);
+        }
+
+        .counter-card h3 {
+            font-size: 42px;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .gallery-matrix {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 25px;
+        }
+
+        .gallery-item {
+            background: var(--white);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+            border: 1px solid #eaeaea;
+        }
+
+        .gallery-img-wrapper {
+            height: 250px;
+            overflow: hidden;
+        }
+
+        .gallery-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .gallery-caption-box {
+            padding: 15px 20px;
+        }
+
+        .gallery-quote {
+            font-style: italic;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .gallery-tag {
+            font-size: 12px;
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-box {
+            background-color: var(--white);
+            padding: 30px;
+            border-radius: 12px;
+            border-left: 5px solid var(--secondary);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+        }
+
+        .feature-box h3 {
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .testi-card {
+            background-color: var(--white);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            position: relative;
+        }
+
+        .testi-card p {
+            font-style: italic;
+            color: var(--text-muted);
+            margin-bottom: 15px;
+        }
+
+        .testi-author {
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 14px;
+        }
+
+        .cta-banner-area {
+            background: linear-gradient(rgba(30, 112, 50, 0.92), rgba(30, 112, 50, 0.92)), 
+                        url('https://images.unsplash.com/photo-1559027615-cd4628902d4a?auto=format&fit=crop&w=1200&q=80') no-repeat center center/cover;
+            color: var(--white);
+            text-align: center;
+            padding: 90px 20px;
+        }
+
+        .cta-banner-area h2 {
+            font-size: 42px;
+            margin-bottom: 20px;
+        }
+
+        .cta-banner-area p {
+            font-size: 18px;
+            max-width: 700px;
+            margin: 0 auto 35px auto;
+        }
+
+        .btn-light-accent {
+            display: inline-block;
+            background-color: var(--white);
+            color: var(--primary);
+            padding: 14px 40px;
+            font-weight: 700;
+            text-decoration: none;
+            border-radius: 30px;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+        }
+
+        .btn-light-accent:hover {
+            background-color: var(--secondary);
+            color: var(--white);
+        }
+
+        footer {
+            background-color: #1a1a1a;
+            color: #9e9e9e;
+            padding: 30px 0;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        footer .hashtag-style {
+            color: var(--secondary);
+            font-weight: 700;
+        }
+
+        @media (max-width: 900px) {
+            .nav-container, .intro-layout {
+                flex-direction: column;
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .nav-links {
+                margin-top: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container nav-container">
+            <div class="logo-area">
+                <h1>In<span>Amigos</span></h1>
+            </div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about-us">About Us</a></li>
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#our-impact">Our Impact</a></li>
+                    <li><a href="#gallery">Gallery</a></li>
+                    <li><a href="#why-it-matters">Why It Matters</a></li>
+                    <li><a href="#testimonials">Testimonials</a></li>
+                    <li><a href="#join-us">Join Us</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <div class="tagline-badge">Our Goal: Uniting Minds for A Change</div>
+            <h2>Empowering Communities,<br>Inspiring Lasting Change</h2>
+            <p>Join an active family of changemakers addressing foundational social gaps.</p>
+            <a href="#join-us" class="btn-light-accent" style="color: var(--primary);">Join Us</a>
+        </div>
+    </section>
+
+    <section id="about-us" class="container">
+        <div class="intro-layout">
+            <div class="intro-text">
+                <div style="color: var(--secondary); font-weight: 700; text-transform: uppercase; font-size: 14px; margin-bottom: 5px;">Introduction</div>
+                <h3>Who We Are & What We Do</h3>
+                <p>InAmigos Foundation is a unified non-governmental organization committed to driving structured social change. By integrating enthusiastic content creators, digital strategists, and multi-disciplinary interns, we turn passive compassion into organized community deployment.</p>
+                <p>We work at the grass-roots layer to systematically address inequities in primary education, community health, resource allocation, and animal safety standards.</p>
+            </div>
+            <div class="intro-image">
+                <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=600&q=80" alt="InAmigos Team Collaboration">
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" class="bg-light">
+        <div class="container">
+            <div class="section-header">
+                <h2>Projects</h2>
+                <p>Explore the 6 core initiatives run by InAmigos to drive structural societal development.</p>
+            </div>
+            
+            <div class="project-grid">
+                <div class="project-entry">
+                    <div class="project-visual" style="background-image: url('https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&w=500&q=80');"></div>
+                    <div class="project-details">
+                        <h3>Seva</h3>
+                        <p>Helping those in need with critical food distributions, clean clothes, and primary living essentials during survival situations.</p>
+                    </div>
+                </div>
+                <div class="project-entry">
+                    <div class="project-visual" style="background-image: url('https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=500&q=80');"></div>
+                    <div class="project-details">
+                        <h3>Bachpanshala</h3>
+                        <p>Providing structural education, foundational tutoring, and complete learning care setups to underprivileged children.</p>
+                    </div>
+                </div>
+                <div class="project-entry">
+                    <div class="project-visual" style="background-image: url('https://images.unsplash.com/photo-1548767797-d8c844163c4c?auto=format&fit=crop&w=500&q=80');"></div>
+                    <div class="project-details">
+                        <h3>Jeev</h3>
+                        <p>Supporting, feeding, and organizing local rescue operations for animals and strays requiring immediate care.</p>
+                    </div>
+                </div>
+                <div class="project-entry">
+                    <div class="project-visual" style="background-image: url('https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=500&q=80');"></div>
+                    <div class="project-details">
+                        <h3>Udaan</h3>
+                        <p>Empowering women with technical skill sets, professional vocational training, and long-term career growth opportunities.</p>
+                    </div>
+                </div>
+                <div class="project-entry">
+                    <div class="project-visual" style="background-image: url('https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=500&q=80');"></div>
+                    <div class="project-details">
+                        <h3>Prakriti</h3>
+                        <p>Protecting the environment through comprehensive community clean-up drives and proactive tree plantation exercises.</p>
+                    </div>
+                </div>
+                <div class="project-entry">
+                    <div class="project-visual" style="background-image: url('https://images.unsplash.com/photo-1515187029135-18ee286d815b?auto=format&fit=crop&w=500&q=80');"></div>
+                    <div class="project-details">
+                        <h3>Vikas</h3>
+                        <p>Helping youth grow and expand professional boundaries through skill-building tracks and specialized internship profiles.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="our-impact" class="container">
+        <div class="section-header">
+            <h2>Our Impact</h2>
+            <p>The measurable growth and success metrics achieved by our structural community programs.</p>
+        </div>
+        <div class="impact-counters">
+            <div class="counter-card">
+                <h3>250+</h3>
+                <p>Permanent Interns Joined</p>
+            </div>
+            <div class="counter-card">
+                <h3>5000+</h3>
+                <p>Meals Served Locally</p>
+            </div>
+            <div class="counter-card">
+                <h3>1000+</h3>
+                <p>Students Impacted</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery" class="bg-light">
+        <div class="container">
+            <div class="section-header">
+                <h2>Gallery</h2>
+                <p>Recent media updates and live content updates from our official channels.</p>
+            </div>
+            <div class="gallery-matrix">
+                <div class="gallery-item">
+                    <div class="gallery-img-wrapper"><img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=400&q=80" alt="Seva Drive"></div>
+                    <div class="gallery-caption-box">
+                        <p class="gallery-quote">"Small acts. Big impact. Kindness is the beginning of change."</p>
+                        <p class="gallery-tag">#Seva #InAmigos</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <div class="gallery-img-wrapper"><img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=400&q=80" alt="Bachpanshala Setup"></div>
+                    <div class="gallery-caption-box">
+                        <p class="gallery-quote">"Education is a passport to countless adventures and a foundation of a stronger nation."</p>
+                        <p class="gallery-tag">#Bachpanshala</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <div class="gallery-img-wrapper"><img src="https://images.unsplash.com/photo-1596492784531-6e6eb5ea9993?auto=format&fit=crop&w=400&q=80" alt="Animal Support"></div>
+                    <div class="gallery-caption-box">
+                        <p class="gallery-quote">"Your small kindness is their whole world. It means everything to a life that cannot ask."</p>
+                        <p class="gallery-tag">#Jeev #Coexistence</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="why-it-matters" class="container">
+        <div class="section-header">
+            <h2>Why It Matters</h2>
+            <p>Why driving youth-led community actions and expanding real-world support layers makes an absolute difference.</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-box">
+                <h3>Structured Grassroots Execution</h3>
+                <p>We do not just advocate online; our teams handle direct, physical implementation on-ground to make sure materials reach people safely.</p>
+            </div>
+            <div class="feature-box">
+                <h3>Real Experience for Interns</h3>
+                <p>Youth get to develop practical project management, media management, and writing competencies while contributing directly to humanitarian causes.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="testimonials" class="bg-light">
+        <div class="container">
+            <div class="section-header">
+                <h2>Testimonials</h2>
+                <p>Read what our expanding intern family and community members have to say about working with us.</p>
+            </div>
+            <div class="testimonial-grid">
+                <div class="testi-card">
+                    <p>"Joining as an intern gave me an incredible platform to see my work convert into structural social results. Proud to be part of the permanent team now!"</p>
+                    <div class="testi-author">— Content Strategy Intern</div>
+                </div>
+                <div class="testi-card">
+                    <p>"Project Bachpanshala completely redefined how I view volunteer tutoring. The structure here ensures children receive continuous, predictable support."</p>
+                    <div class="testi-author">— Education Volunteer</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="join-us" class="cta-banner-area">
+        <div class="container">
+            <h2>Ready to Shape Tomorrow?</h2>
+            <p>As an intern or volunteer at InAmigos Foundation, your creative assets and on-ground execution translate straight into verified local impact. Apply today!</p>
+            <a href="https://forms.gle/YourActualGoogleFormLink" target="_blank" class="btn-light-accent">Join Us</a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 InAmigos Foundation. All Rights Reserved. | Uniting Minds for A Change</p>
+            <p>Follow our journey via <span class="hashtag-style">#InAmigos</span></p>
+        </div>
+    </footer>
+
+</body>
+</html>
